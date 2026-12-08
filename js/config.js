@@ -69,12 +69,12 @@ window.SITE = {
 
   /* ---------- Services ----------
      Set available:false to hide a service you don't offer yet.
-     icon options: interior, exterior, full, deep, paint, ceramic, engine, headlight */
+     icon options: interior, exterior, full, deep */
   services: [
     {
       id: "interior", icon: "interior", available: true,
       name: "Interior Detailing",
-      price: "From $170",
+      price: "From $150",
       duration: "2–3 hrs",
       desc: "Vacuum, steam, and hand-wipe every surface. Leather cleaned and conditioned, glass streak-free, cabin smelling new.",
       image: "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=900&q=70&auto=format&fit=crop",
@@ -82,7 +82,7 @@ window.SITE = {
     {
       id: "exterior", icon: "exterior", available: true,
       name: "Exterior Detailing",
-      price: "From $150",
+      price: "From $135",
       duration: "2–3 hrs",
       desc: "Foam pre-wash, two-bucket hand wash, decontamination, wheels and tires, finished with a slick protective sealant.",
       image: "https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?w=900&q=70&auto=format&fit=crop",
@@ -90,7 +90,7 @@ window.SITE = {
     {
       id: "full", icon: "full", available: true,
       name: "Full Car Detailing",
-      price: "From $220",
+      price: "From $195",
       duration: "4–5 hrs",
       desc: "Complete inside-and-out restoration. The most popular way to get your car looking showroom-ready again.",
       image: "https://images.unsplash.com/photo-1607860108855-64acf2078ed9?w=900&q=70&auto=format&fit=crop",
@@ -98,7 +98,7 @@ window.SITE = {
     {
       id: "deep-interior", icon: "deep", available: true,
       name: "Deep Interior Cleaning",
-      price: "From $200",
+      price: "From $175",
       duration: "3–5 hrs",
       desc: "Hot-water extraction for carpets and seats, stain and odor treatment, pet hair removal. Ideal for family vehicles.",
       image: "https://images.unsplash.com/photo-1563720223185-11003d516935?w=900&q=70&auto=format&fit=crop",
@@ -131,21 +131,21 @@ window.SITE = {
       {
         id: "basic", name: "Basic", popular: false,
         blurb: "A thorough maintenance detail to keep a well-kept car looking sharp.",
-        prices: { sedan: "$145", suv: "$170" },
+        prices: { sedan: "$130", suv: "$150" },
         duration: "~2 hrs",
         includes: [true, true, true, true, true, true, true, false, false, false, false, false, false, false, false],
       },
       {
         id: "premium", name: "Premium", popular: true,
         blurb: "Our best seller. A deep clean inside and out with added paint protection.",
-        prices: { sedan: "$220", suv: "$250" },
+        prices: { sedan: "$195", suv: "$225" },
         duration: "~4 hrs",
         includes: [true, true, true, true, true, true, true, true, true, true, true, true, false, false, false],
       },
       {
         id: "ultimate", name: "Ultimate", popular: false,
         blurb: "Showroom restoration with a complete inside-and-out transformation.",
-        prices: { sedan: "$260", suv: "$300" },
+        prices: { sedan: "$230", suv: "$270" },
         duration: "~1 day",
         includes: [true, true, true, true, true, true, true, "6 months", true, true, true, true, true, true, true],
       },
