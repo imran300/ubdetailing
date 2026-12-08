@@ -1,8 +1,3 @@
-# config.js changes on every content update — never cache it
-<Files "config.js">
-    Header set Cache-Control "no-cache, must-revalidate"
-</Files>
-
 # Never cache HTML so deploys show immediately
 <FilesMatch "\.html$">
     Header set Cache-Control "no-cache, must-revalidate"
@@ -17,3 +12,9 @@
 <FilesMatch "\.(jpg|jpeg|png|gif|svg|webp|ico)$">
     Header set Cache-Control "public, max-age=2592000"
 </FilesMatch>
+
+# config.js changes on every content update — never cache it.
+# Must come AFTER the js/css rule above, or that rule overrides it.
+<Files "config.js">
+    Header set Cache-Control "no-cache, must-revalidate"
+</Files>
