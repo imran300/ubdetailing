@@ -193,9 +193,23 @@
       <span class="choice__box"><strong>${esc(c.name)}${c.pop ? '<span class="pop">Popular</span>' : ""}</strong><small>${esc(c.sub)}</small></span></label>`;
   }).join("");
 
-  const ADDONS = ["Engine Bay Cleaning", "Pet Hair Removal", "Odor Elimination", "Clay Bar Treatment"]
-    .filter((a) => !/Engine/.test(a) || services.some((s) => s.name === a));
-  $("#addonChoices").innerHTML = ADDONS.map((a) => `<label class="chip"><input type="checkbox" name="addons" value="${esc(a)}" /><span>+ ${esc(a)}</span></label>`).join("");
+  const ADDONS = S.addons || [];
+  $("#addonChoices").innerHTML = ADDONS.map((a) => `<label class="chip"><input type="checkbox" name="addons" value="${esc(a.name)}" /><span>+ ${esc(a.name)} <small>+$${a.price}</small></span></label>`).join("");
+  // An add-on is "included" when the selected package already has its feature row
+  const included = (a, c) => {
+    if (!a.feature || !c || !c.tier) return false;
+    const i = P.features.indexOf(a.feature);
+    return i >= 0 && !!c.tier.includes[i];
+  };
+  const syncAddons = (c) => {
+    $$('input[name="addons"]', form).forEach((box) => {
+      const a = ADDONS.find((x) => x.name === box.value);
+      const inc = included(a, c);
+      box.disabled = inc;
+      if (inc) box.checked = false;
+      box.nextElementSibling.innerHTML = `+ ${esc(a.name)} <small>${inc ? "Included" : "+$" + a.price}</small>`;
+    });
+  };
 
   $("#timeSelect").innerHTML = '<option value="">Select a time</option>' + S.timeSlots.map((t) => `<option>${esc(t)}</option>`).join("");
   const dateInput = form.elements.date;
@@ -257,9 +271,12 @@
     const c = selected();
     if (!c) return ($("#bookingSummary").innerHTML = "");
     const big = /SUV|Truck|Van/.test(form.elements.vehicleType.value);
-    const price = c.tier ? c.tier.prices[big ? "suv" : "sedan"] : c.svc.price.replace(/^From\s*/i, "");
-    const addons = $$('input[name="addons"]:checked', form).length;
-    $("#bookingSummary").innerHTML = `<div class="summary__inner"><span>${esc(c.name)}${addons ? ` + ${addons} add-on${addons > 1 ? "s" : ""}` : ""}</span><span>Starting at <strong>${esc(price)}</strong></span></div>`;
+    syncAddons(c);
+    const base = c.tier ? c.tier.prices[big ? "suv" : "sedan"] : c.svc.price.replace(/^From\s*/i, "");
+    const picked = $$('input[name="addons"]:checked', form).map((b) => ADDONS.find((a) => a.name === b.value));
+    const total = (parseFloat(base.replace(/[^\d.]/g, "")) || 0) + picked.reduce((sum, a) => sum + a.price, 0);
+    const addons = picked.length;
+    $("#bookingSummary").innerHTML = `<div class="summary__inner"><span>${esc(c.name)}${addons ? ` + ${addons} add-on${addons > 1 ? "s" : ""}` : ""}</span><span>Starting at <strong>$${total}</strong></span></div>`;
   }
   updateSummary();
 

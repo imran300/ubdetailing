@@ -152,6 +152,16 @@ window.SITE = {
     ],
   },
 
+  /* ---------- Booking add-ons ----------
+     price: extra dollars added to the booking total.
+     feature: if a package already includes this row (see packages.features),
+     the add-on is shown as "Included" for that package and isn't charged. */
+  addons: [
+    { name: "Pet Hair Removal",   price: 35, feature: null },
+    { name: "Odor Elimination",   price: 40, feature: "Odor treatment" },
+    { name: "Clay Bar Treatment", price: 40, feature: "Clay bar decontamination" },
+  ],
+
   /* ---------- Before & After gallery ----------
      Replace with your own photos. Put images in the /images folder and
      use paths like "images/civic-before.jpg". Set sample:false once real. */
